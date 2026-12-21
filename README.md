@@ -60,14 +60,38 @@ Step 7: Save Your Work
 
 
 # Code:
+```
+int ledPin = 13;
+int inPin = 7;
 
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+  pinMode(inPin, INPUT);
+}
+
+void loop() {
+  int val = digitalRead(inPin);
+
+  if (val == HIGH) {
+    digitalWrite(ledPin, HIGH);
+    Serial.println("Motion Detected");
+  } else {
+    digitalWrite(ledPin, LOW);
+    Serial.println("No Motion");
+  }
+
+  delay(100);
+}
+```
 
 
 # Output:
+
+<img width="1015" height="485" alt="image" src="https://github.com/user-attachments/assets/7e40e54a-0c0d-4db6-8243-45c90d95edbd" />
 
 
 
 
 # Result:
 The PIR sensor successfully detected motion and triggered the Arduino to turn ON the built-in LED. The LED remained OFF when no motion was present, confirming correct circuit and code functionality.
-
